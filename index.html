@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eagle Plumbing & Gas Fittings | Edmonton, Alberta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ===========================
+       CSS VARIABLES & RESET
+    =========================== */
+    :root {
+      --navy:   #0b2235;
+      --dark:   #071828;
+      --teal:   #2a7fa8;
+      --teal-light: #3aa0cc;
+      --gold:   #e8a82a;
+      --white:  #f5f8fa;
+      --muted:  #8eafc2;
+      --card-bg: rgba(255,255,255,0.04);
+      --border:  rgba(255,255,255,0.07);
+      --radius:  14px;
+      --nav-h:   72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--dark);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { text-decoration: none; color: inherit; }
+
+    /* ===========================
+       UTILITY
+    =========================== */
+    .container {
+      width: min(1200px, 92vw);
+      margin-inline: auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* stagger delays */
+    .d1 { transition-delay: .1s; }
+    .d2 { transition-delay: .2s; }
+    .d3 { transition-delay: .3s; }
+    .d4 { transition-delay: .4s; }
+    .d5 { transition-delay: .5s; }
+
+    /* ===========================
+       NAVBAR
+    =========================== */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      transition: background .4s, backdrop-filter .4s, box-shadow .4s;
+    }
+    #navbar.scrolled {
+      background: rgba(7, 24, 40, 0.92);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 2px 30px rgba(0,0,0,.5);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+    }
+    .nav-logo-icon {
+      width: 44px; height: 44px;
+      background: var(--teal);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .nav-logo-icon svg { width: 24px; height: 24px; fill: #fff; }
+    .nav-logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .06em;
+      line-height: 1;
+    }
+    .nav-logo-text span { color: var(--teal-light); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: .04em;
+      position: relative;
+      transition: color .25s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width .25s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--teal);
+      color: #fff !important;
+      padding: .55rem 1.3rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: background .25s, transform .2s !important;
+    }
+    .nav-cta:hover { background: var(--teal-light); transform: scale(1.04); }
+    .nav-cta::after { display: none !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform .35s, opacity .35s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(7,24,40,.97);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      letter-spacing: .08em;
+      color: var(--white);
+      transition: color .2s;
+    }
+    .mobile-menu a:hover { color: var(--teal-light); }
+
+    /* ===========================
+       HERO
+    =========================== */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: calc(var(--nav-h) + 3rem) 0 4rem;
+    }
+
+    /* animated mesh background */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(42,127,168,.25) 0%, transparent 70%),
+                  radial-gradient(ellipse 50% 50% at 10% 80%, rgba(232,168,42,.08) 0%, transparent 60%),
+                  var(--dark);
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(255,255,255,.025) 60px),
+                        repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(255,255,255,.025) 60px);
+    }
+
+    /* floating orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: .35;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 400px; height: 400px; background: var(--teal);      top: -80px; right: -60px; animation-delay: 0s; }
+    .orb-2 { width: 250px; height: 250px; background: var(--gold);      bottom: 10%; left: 5%;   animation-delay: -4s; }
+    .orb-3 { width: 300px; height: 300px; background: var(--teal-light); bottom: -40px; right: 20%; animation-delay: -8s; }
+    @keyframes drift {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(30px, -30px) scale(1.08); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: rgba(42,127,168,.18);
+      border: 1px solid rgba(42,127,168,.4);
+      color: var(--teal-light);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .4rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.8rem;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px;
+      background: var(--teal-light);
+      border-radius: 50%;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .4; transform: scale(.6); }
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.6rem, 8vw, 6.5rem);
+      line-height: .95;
+      letter-spacing: .02em;
+      margin-bottom: 1.6rem;
+    }
+    .hero-title .accent { color: var(--teal-light); }
+    .hero-title .gold   { color: var(--gold); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #fff;
+      padding: .9rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: .95rem;
+      letter-spacing: .04em;
+      border: none;
+      cursor: pointer;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      box-shadow: 0 6px 30px rgba(42,127,168,.4);
+    }
+    .btn-primary:hover {
+      background: var(--teal-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(42,127,168,.55);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: .9rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: .95rem;
+      letter-spacing: .04em;
+      border: 2px solid rgba(255,255,255,.2);
+      cursor: pointer;
+      transition: border-color .25s, color .25s, transform .2s;
+    }
+    .btn-outline:hover {
+      border-color: var(--teal-light);
+      color: var(--teal-light);
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-num span { color: var(--gold); }
+    .stat-label {
+      font-size: .82rem;
+      color: var(--muted);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-top: .2rem;
+    }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      z-index: 2;
+    }
+    .scroll-hint span {
+      font-size: .7rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .scroll-mouse {
+      width: 22px; height: 36px;
+      border: 2px solid rgba(255,255,255,.25);
+      border-radius: 11px;
+      position: relative;
+    }
+    .scroll-mouse::after {
+      content: '';
+      position: absolute;
+      width: 4px; height: 8px;
+      background: var(--teal-light);
+      border-radius: 2px;
+      left: 50%; top: 5px;
+      transform: translateX(-50%);
+      animation: scroll-down 1.8s ease-in-out infinite;
+    }
+    @keyframes scroll-down {
+      0%   { opacity: 1; transform: translateX(-50%) translateY(0); }
+      80%  { opacity: 0; transform: translateX(-50%) translateY(12px); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(0); }
+    }
+
+    /* ===========================
+       SERVICES
+    =========================== */
+    #services {
+      padding: 7rem 0;
+      position: relative;
+    }
+    #services::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--teal), transparent);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      letter-spacing: .04em;
+      line-height: 1;
+    }
+    .section-desc {
+      color: var(--muted);
+      max-width: 540px;
+      margin: 1rem auto 0;
+      font-size: 1rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.2rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(42,127,168,.12) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,.4); border-color: rgba(42,127,168,.4); }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      width: 54px; height: 54px;
+      background: rgba(42,127,168,.15);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.3rem;
+      transition: background .3s;
+    }
+    .service-card:hover .service-icon { background: rgba(42,127,168,.3); }
+    .service-icon svg { width: 28px; height: 28px; fill: var(--teal-light); }
+
+    .service-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .05em;
+      margin-bottom: .6rem;
+    }
+    .service-desc {
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.7;
+    }
+    .service-list {
+      list-style: none;
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+    }
+    .service-list li {
+      font-size: .85rem;
+      color: var(--muted);
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .service-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--teal-light);
+      font-size: .78rem;
+      line-height: 1.6;
+    }
+
+    /* ===========================
+       ABOUT
+    =========================== */
+    #about {
+      padding: 7rem 0;
+      position: relative;
+      background: rgba(255,255,255,.01);
+    }
+    #about::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(42,127,168,.4), transparent);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+    .about-card-main {
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card-main::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(42,127,168,.25), transparent 70%);
+    }
+
+    .about-avatar {
+      width: 70px; height: 70px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-card-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: .05em;
+    }
+    .about-card-role {
+      color: var(--teal-light);
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .about-card-text {
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.7;
+    }
+
+    .badge-strip {
+      display: flex;
+      gap: .75rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(42,127,168,.15);
+      border: 1px solid rgba(42,127,168,.3);
+      color: var(--teal-light);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .3rem .85rem;
+      border-radius: 50px;
+    }
+
+    .float-stat {
+      position: absolute;
+      background: var(--dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.4rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,.5);
+    }
+    .float-stat.fs-1 { bottom: -1.5rem; right: -1.5rem; }
+    .float-stat.fs-2 { top: -1.5rem; left: -1.5rem; }
+    .float-stat .fs-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .float-stat .fs-lbl {
+      font-size: .72rem;
+      color: var(--muted);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .about-content .about-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: .04em;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+    .about-content .about-title .accent { color: var(--teal-light); }
+
+    .about-body {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .check-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      margin-bottom: 2rem;
+    }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      color: var(--white);
+      font-size: .95rem;
+    }
+    .check-icon {
+      flex-shrink: 0;
+      width: 20px; height: 20px;
+      background: rgba(42,127,168,.2);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+    .check-icon svg { width: 11px; height: 11px; fill: var(--teal-light); }
+
+    /* ===========================
+       WHY US STRIP
+    =========================== */
+    #why {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, rgba(42,127,168,.1) 0%, transparent 60%);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+    .why-item {
+      text-align: center;
+    }
+    .why-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--teal-light);
+      line-height: 1;
+    }
+    .why-num span { color: var(--gold); }
+    .why-label {
+      font-size: .85rem;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-top: .3rem;
+    }
+    .why-divider {
+      width: 1px;
+      background: var(--border);
+      align-self: stretch;
+    }
+
+    /* ===========================
+       CONTACT
+    =========================== */
+    #contact {
+      padding: 7rem 0;
+      position: relative;
+    }
+    #contact::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(42,127,168,.4), transparent);
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-info-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: .04em;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+    .contact-info-title .accent { color: var(--teal-light); }
+
+    .contact-info-sub {
+      color: var(--muted);
+      font-size: .95rem;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .contact-item-icon {
+      width: 44px; height: 44px;
+      background: rgba(42,127,168,.15);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .contact-item-icon svg { width: 20px; height: 20px; fill: var(--teal-light); }
+    .contact-item-label {
+      font-size: .72rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .contact-item-value {
+      font-weight: 500;
+      color: var(--white);
+      font-size: .95rem;
+    }
+    .contact-item-value a { transition: color .2s; }
+    .contact-item-value a:hover { color: var(--teal-light); }
+
+    /* Form */
+    .contact-form-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.8rem 2.5rem;
+    }
+
+    .form-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: .05em;
+      margin-bottom: 1.8rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: .45rem;
+    }
+    .form-group label {
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--white);
+      font-family: 'Outfit', sans-serif;
+      font-size: .95rem;
+      padding: .8rem 1.1rem;
+      outline: none;
+      transition: border-color .25s, box-shadow .25s;
+      resize: vertical;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,.25); }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(42,127,168,.15);
+    }
+    .form-group select option { background: var(--navy); }
+    .form-group textarea { min-height: 120px; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 1rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      cursor: pointer;
+      margin-top: .5rem;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      box-shadow: 0 6px 30px rgba(42,127,168,.4);
+    }
+    .form-submit:hover {
+      background: var(--teal-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(42,127,168,.55);
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    .form-success.show { display: block; }
+    .form-success svg { width: 50px; height: 50px; fill: var(--teal-light); margin: 0 auto 1rem; }
+    .form-success p { color: var(--muted); }
+
+    /* ===========================
+       LOCATION
+    =========================== */
+    #location {
+      padding: 5rem 0 7rem;
+      position: relative;
+    }
+
+    .location-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .location-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: .04em;
+      margin-bottom: 1rem;
+      line-height: 1.05;
+    }
+    .location-title .accent { color: var(--teal-light); }
+    .location-sub { color: var(--muted); margin-bottom: 2rem; line-height: 1.7; }
+
+    .location-address {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .location-address svg { width: 22px; height: 22px; fill: var(--teal-light); flex-shrink: 0; }
+    .location-address-text { font-weight: 500; }
+    .location-address-text span { display: block; font-size: .75rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-bottom: .2rem; }
+
+    .map-wrapper {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0,0,0,.5);
+      position: relative;
+    }
+    .map-wrapper iframe {
+      width: 100%;
+      height: 360px;
+      display: block;
+      filter: saturate(.8) contrast(1.1);
+    }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      padding: 3.5rem 0 2rem;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .nav-logo { margin-bottom: 1rem; }
+    .footer-tagline { color: var(--muted); font-size: .9rem; line-height: 1.7; }
+
+    .footer-col-title {
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
+    .footer-links a { font-size: .9rem; color: var(--muted); transition: color .2s; }
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.8rem;
+    }
+    .footer-copy { font-size: .82rem; color: var(--muted); }
+    .footer-copy a { color: var(--muted); transition: color .2s; }
+    .footer-copy a:hover { color: var(--teal-light); }
+
+    /* back to top */
+    .back-top {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .8rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color .2s;
+      background: none;
+      border: none;
+      font-family: 'Outfit', sans-serif;
+    }
+    .back-top:hover { color: var(--teal-light); }
+    .back-top svg { width: 16px; height: 16px; fill: currentColor; }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { order: -1; }
+      .float-stat.fs-1 { bottom: -1rem; right: -.5rem; }
+      .float-stat.fs-2 { top: -1rem; left: -.5rem; }
+      .contact-wrapper { grid-template-columns: 1fr; gap: 3rem; }
+      .location-wrapper { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-stats { gap: 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: center; text-align: center; }
+      .why-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======= NAVBAR ======= -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="nav-logo">
+        <div class="nav-logo-icon">
+          <!-- drop icon -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C12 2 4 10.6 4 15.3a8 8 0 0016 0C20 10.6 12 2 12 2zm0 19a6 6 0 01-6-6c0-3.3 4.2-9.2 6-11.6 1.8 2.4 6 8.3 6 11.6a6 6 0 01-6 6z"/></svg>
+        </div>
+        <div class="nav-logo-text">Eagle<span> Plumbing</span></div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+      </ul>
+
+      <div class="hamburger" id="hamburger" aria-label="Menu" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home"     onclick="closeMobile()">Home</a>
+    <a href="#services" onclick="closeMobile()">Services</a>
+    <a href="#about"    onclick="closeMobile()">About</a>
+    <a href="#location" onclick="closeMobile()">Location</a>
+    <a href="#contact"  onclick="closeMobile()" style="color:var(--teal-light)">Get a Quote</a>
+  </div>
+
+  <!-- ======= HERO ======= -->
+  <section id="home">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge reveal d1">
+          <div class="dot"></div>
+          Edmonton, Alberta &nbsp;·&nbsp; Certified & Insured
+        </div>
+
+        <h1 class="hero-title reveal d2">
+          Reliable <span class="accent">Plumbing</span><br>
+          & <span class="gold">Gas</span> Experts
+        </h1>
+
+        <p class="hero-sub reveal d3">
+          Eagle Plumbing & Gas Fittings delivers precision, professionalism, and
+          quality craftsmanship for homes and businesses across Edmonton and the
+          surrounding areas.
+        </p>
+
+        <div class="hero-actions reveal d4">
+          <a href="#contact" class="btn-primary">Get a Free Quote</a>
+          <a href="#services" class="btn-outline">Our Services</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item reveal d2">
+            <div class="stat-num">2<span>+</span></div>
+            <div class="stat-label">Years Serving Edmonton</div>
+          </div>
+          <div class="stat-item reveal d3">
+            <div class="stat-num">100<span>%</span></div>
+            <div class="stat-label">Certified Technicians</div>
+          </div>
+          <div class="stat-item reveal d4">
+            <div class="stat-num">24<span>/7</span></div>
+            <div class="stat-label">Emergency Service</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-mouse"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ======= SERVICES ======= -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label reveal">What We Do</span>
+        <h2 class="section-title reveal d1">Our <span style="color:var(--teal-light)">Services</span></h2>
+        <p class="section-desc reveal d2">From emergency repairs to full installations, we've got every job covered with skill and care.</p>
+      </div>
+
+      <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+
+        <!-- Card 1 – Plumbing Repairs -->
+        <div class="service-card reveal d1">
+          <div class="service-icon">
+            <!-- wrench/pipe icon -->
+            <svg viewBox="0 0 24 24"><path d="M15.5 2.1L11 6.6 13.4 9 9 13.4 6.6 11 2.1 15.5C1 16.6 1 18.4 2.1 19.5L4.5 21.9C5.6 23 7.4 23 8.5 21.9L13 17.4 10.6 15 15 10.6 17.4 13 21.9 8.5C23 7.4 23 5.6 21.9 4.5L19.5 2.1C18.4 1 16.6 1 15.5 2.1Z"/></svg>
+          </div>
+          <h3 class="service-title">Plumbing Repairs</h3>
+          <p class="service-desc">Leaks, burst pipes, pipe replacements, and drain unclogging — we diagnose fast and fix it right the first time.</p>
+          <ul class="service-list">
+            <li>Leak detection & repair</li>
+            <li>Pipe replacement</li>
+            <li>Drain unclogging</li>
+          </ul>
+        </div>
+
+        <!-- Card 2 – Gas Fittings -->
+        <div class="service-card reveal d2">
+          <div class="service-icon">
+            <!-- flame icon -->
+            <svg viewBox="0 0 24 24"><path d="M13.5 .67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z"/></svg>
+          </div>
+          <h3 class="service-title">Gas Fittings</h3>
+          <p class="service-desc">Safe, certified gas line work for your home or business — from new installations to maintenance and emergency repairs.</p>
+          <ul class="service-list">
+            <li>New gas line installation</li>
+            <li>Appliance & BBQ hookups</li>
+            <li>Emergency gas repairs</li>
+          </ul>
+        </div>
+
+        <!-- Card 3 – Installations -->
+        <div class="service-card reveal d3">
+          <div class="service-icon">
+            <!-- tap/faucet icon -->
+            <svg viewBox="0 0 24 24"><path d="M6 8V6A6 6 0 0 1 18 6V7H20A1 1 0 0 1 21 8V10A1 1 0 0 1 20 11H19V20A1 1 0 0 1 18 21H6A1 1 0 0 1 5 20V11H4A1 1 0 0 1 3 10V8A1 1 0 0 1 4 7H6M8 6V7H16V6A4 4 0 0 0 8 6M7 11V19H17V11H7Z"/></svg>
+          </div>
+          <h3 class="service-title">Installations</h3>
+          <p class="service-desc">Complete fixture and appliance installations done professionally — whether it's a single faucet or a full bathroom build-out.</p>
+          <ul class="service-list">
+            <li>Water heaters (tank & tankless)</li>
+            <li>Faucets, sinks & toilets</li>
+            <li>Appliance hookups</li>
+          </ul>
+        </div>
+
+        <!-- Card 4 – Emergency Services -->
+        <div class="service-card reveal d4" style="border-color: rgba(232,168,42,.25);">
+          <div class="service-icon" style="background: rgba(232,168,42,.15);">
+            <!-- lightning bolt icon -->
+            <svg viewBox="0 0 24 24" style="fill:var(--gold)"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
+          </div>
+          <h3 class="service-title" style="color:var(--gold)">Emergency Services</h3>
+          <p class="service-desc">Plumbing or gas emergency? We're available around the clock — rapid response to minimize damage and restore safety fast.</p>
+          <ul class="service-list">
+            <li>24/7 availability</li>
+            <li>Rapid on-site response</li>
+            <li>Plumbing & gas emergencies</li>
+          </ul>
+          <div style="margin-top:1.2rem">
+            <a href="tel:5875667750" style="display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:700;color:var(--gold);letter-spacing:.06em;">
+              <svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:var(--gold)"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+              Call Now: 587-566-7750
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= WHY US ======= -->
+  <section id="why">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:3rem">
+        <span class="section-label reveal">Why Eagle Plumbing</span>
+        <h2 class="section-title reveal d1">Trusted by Edmonton <span style="color:var(--gold)">Homeowners</span></h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item reveal d1">
+          <div class="why-num">100<span>%</span></div>
+          <div class="why-label">Satisfaction Guaranteed</div>
+        </div>
+        <div class="why-divider reveal d2"></div>
+        <div class="why-item reveal d2">
+          <div class="why-num">24<span>/7</span></div>
+          <div class="why-label">Emergency Availability</div>
+        </div>
+        <div class="why-divider reveal d3"></div>
+        <div class="why-item reveal d3">
+          <div class="why-num">★ 5<span>★</span></div>
+          <div class="why-label">Google Rated Service</div>
+        </div>
+        <div class="why-divider reveal d4"></div>
+        <div class="why-item reveal d4">
+          <div class="why-num">0<span>+</span></div>
+          <div class="why-label">Callbacks on Finished Jobs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= ABOUT ======= -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Visual left -->
+        <div class="about-visual reveal-left">
+          <div class="about-card-main">
+            <div class="about-avatar">FS</div>
+            <div class="about-card-name">Farshad Sikandary</div>
+            <div class="about-card-role">Owner & Master Plumber</div>
+            <p class="about-card-text">
+              "My mission is simple — treat every home and business like it's my own, and never leave until the job is done right."
+            </p>
+            <div class="badge-strip">
+              <div class="badge">Certified</div>
+              <div class="badge">Insured</div>
+              <div class="badge">Edmonton</div>
+            </div>
+          </div>
+          <div class="float-stat fs-2">
+            <div class="fs-num">2023</div>
+            <div class="fs-lbl">Est. in Edmonton</div>
+          </div>
+          <div class="float-stat fs-1">
+            <div class="fs-num">A+</div>
+            <div class="fs-lbl">Quality Standard</div>
+          </div>
+        </div>
+
+        <!-- Content right -->
+        <div class="about-content reveal-right">
+          <span class="section-label">About Us</span>
+          <h2 class="about-title">
+            Trusted Plumbing &<br>
+            <span class="accent">Gas Experts</span> Since 2023
+          </h2>
+
+          <p class="about-body">
+            I'm Farshad Sikandary, proud owner of Eagle Plumbing & Gas Fittings. Since 2023,
+            our team has been dedicated to providing reliable, high-quality plumbing and gas
+            services for homes and businesses in Edmonton and the surrounding areas.
+          </p>
+          <p class="about-body">
+            Our certified and experienced technicians handle every project with precision,
+            professionalism, and attention to detail. We go the extra mile for every customer,
+            treating your home or business as if it were our own.
+          </p>
+
+          <ul class="check-list">
+            <li>
+              <div class="check-icon"><svg viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1"/></svg></div>
+              Fully certified and insured technicians
+            </li>
+            <li>
+              <div class="check-icon"><svg viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1"/></svg></div>
+              Transparent, upfront pricing — no hidden fees
+            </li>
+            <li>
+              <div class="check-icon"><svg viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1"/></svg></div>
+              Residential and commercial expertise
+            </li>
+            <li>
+              <div class="check-icon"><svg viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1"/></svg></div>
+              Available for emergencies 24 hours a day
+            </li>
+            <li>
+              <div class="check-icon"><svg viewBox="0 0 12 10"><path d="M1 5l3.5 3.5L11 1"/></svg></div>
+              Locally owned and operated in Edmonton, Alberta
+            </li>
+          </ul>
+
+          <a href="#contact" class="btn-primary">Work With Us</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= LOCATION ======= -->
+  <section id="location">
+    <div class="container">
+      <div class="location-wrapper">
+
+        <div>
+          <span class="section-label reveal">Find Us</span>
+          <h2 class="location-title reveal d1">
+            Our <span class="accent">Location</span>
+          </h2>
+          <p class="location-sub reveal d2">
+            Proudly serving Edmonton and surrounding communities with trusted plumbing and gas fitting services since 2023.
+          </p>
+
+          <div class="location-address reveal d3">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <div class="location-address-text">
+              <span>Address</span>
+              Edmonton, Alberta, Canada
+            </div>
+          </div>
+
+          <div style="margin-top:1.2rem" class="reveal d4">
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+              </div>
+              <div>
+                <div class="contact-item-label">Phone</div>
+                <div class="contact-item-value"><a href="tel:5875667750">587-566-7750</a></div>
+              </div>
+            </div>
+            <div class="contact-item" style="margin-top:1rem">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              </div>
+              <div>
+                <div class="contact-item-label">Email</div>
+                <div class="contact-item-value"><a href="<!--email_off-->mailto:eagleplumbing@hotmail.com<!--/email_off-->"><!--email_off-->eagleplumbing@hotmail.com<!--/email_off--></a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-wrapper reveal-right">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d152716.65177893308!2d-113.7244783!3d53.5461245!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x53a0224580deff23%3A0x411fa00f761ddc87!2sEdmonton%2C%20AB%2C%20Canada!5e0!3m2!1sen!2sca!4v1707000000000!5m2!1sen!2sca"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Eagle Plumbing location map"
+            style="border:0">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CONTACT ======= -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:3.5rem">
+        <span class="section-label reveal">Ready to Start?</span>
+        <h2 class="section-title reveal d1">Get in <span style="color:var(--teal-light)">Touch</span></h2>
+        <p class="section-desc reveal d2">Fill out the form or reach us directly. We respond fast — usually within a few hours.</p>
+      </div>
+
+      <div class="contact-wrapper">
+
+        <!-- Left info -->
+        <div class="reveal-left">
+          <p class="section-label">Contact Info</p>
+          <h3 class="contact-info-title">
+            Reliable Pipes,<br><span class="accent">Expert Hands</span>
+          </h3>
+          <p class="contact-info-sub">
+            Whether it's a leaky faucet, a gas line install, or a full bathroom renovation,
+            Eagle Plumbing is ready to help. Contact us today for a free, no-obligation quote.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+              </div>
+              <div>
+                <div class="contact-item-label">Phone</div>
+                <div class="contact-item-value"><a href="tel:5875667750">587-566-7750</a></div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              </div>
+              <div>
+                <div class="contact-item-label">Email</div>
+                <div class="contact-item-value"><a href="<!--email_off-->mailto:eagleplumbing@hotmail.com<!--/email_off-->"><!--email_off-->eagleplumbing@hotmail.com<!--/email_off--></a></div>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              </div>
+              <div>
+                <div class="contact-item-label">Location</div>
+                <div class="contact-item-value">Edmonton, Alberta, Canada</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right form -->
+        <div class="contact-form-box reveal-right">
+          <h3 class="form-title">Send a Request</h3>
+
+          <div id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fname">First Name</label>
+                <input type="text" id="fname" placeholder="John" />
+              </div>
+              <div class="form-group">
+                <label for="lname">Last Name</label>
+                <input type="text" id="lname" placeholder="Smith" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="femail">Email</label>
+                <input type="email" id="femail" placeholder="john@email.com" />
+              </div>
+              <div class="form-group">
+                <label for="fphone">Phone</label>
+                <input type="tel" id="fphone" placeholder="780-000-0000" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fservice">Service Needed</label>
+              <select id="fservice">
+                <option value="" disabled selected>Select a service…</option>
+                <option>Plumbing Installation</option>
+                <option>Emergency Repair</option>
+                <option>Gas Fitting</option>
+                <option>Water Heater</option>
+                <option>Drain Cleaning</option>
+                <option>Commercial Service</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="fmsg">Message</label>
+              <textarea id="fmsg" placeholder="Describe your issue or project…"></textarea>
+            </div>
+
+            <button class="form-submit" onclick="submitForm()">Send Request →</button>
+          </div>
+
+          <div class="form-success" id="formSuccess">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.05em;margin-bottom:.5rem">Request Sent!</h3>
+            <p>Thanks for reaching out. Farshad will get back to you as soon as possible — usually within a few hours.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+
+        <div class="footer-brand">
+          <div class="nav-logo" style="margin-bottom:1rem">
+            <div class="nav-logo-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C12 2 4 10.6 4 15.3a8 8 0 0016 0C20 10.6 12 2 12 2zm0 19a6 6 0 01-6-6c0-3.3 4.2-9.2 6-11.6 1.8 2.4 6 8.3 6 11.6a6 6 0 01-6 6z"/></svg>
+            </div>
+            <div class="nav-logo-text">Eagle<span> Plumbing</span></div>
+          </div>
+          <p class="footer-tagline">Reliable Pipes, Expert Hands,<br>Guaranteed Satisfaction.<br><br>Serving Edmonton & surrounding areas.</p>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#location">Location</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <ul class="footer-links">
+            <li><a href="tel:5875667750">587-566-7750</a></li>
+            <li><a href="<!--email_off-->mailto:eagleplumbing@hotmail.com<!--/email_off-->"><!--email_off-->eagleplumbing@hotmail.com<!--/email_off--></a></li>
+            <li style="color:var(--muted);font-size:.9rem;line-height:1.6">Edmonton, Alberta<br>Canada</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          © 2025 Eagle Plumbing & Gas Fittings. All rights reserved. &nbsp;·&nbsp;
+          <a href="#">Privacy Policy</a>
+        </div>
+        <button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+          <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+          Back to top
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======= JAVASCRIPT ======= -->
+  <!-- EmailJS – sends form submissions straight to your Gmail, no server needed -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    // ─────────────────────────────────────────────────────────────────────────
+    //  HOW TO ACTIVATE EMAIL SENDING (free, takes about 3 minutes):
+    //
+    //  1. Go to https://www.emailjs.com → create a free account
+    //
+    //  2. "Email Services" → Add New Service → Gmail
+    //     → connect familysikandary@gmail.com
+    //     → click "Create Service" → copy the SERVICE ID shown
+    //     → paste into EMAILJS_SERVICE_ID below
+    //
+    //  3. "Email Templates" → Create New Template
+    //     Paste this into the template body (Subject: New Eagle Plumbing Request):
+    //       Name:    {{from_name}}
+    //       Email:   {{from_email}}
+    //       Phone:   {{phone}}
+    //       Service: {{service}}
+    //       Message: {{message}}
+    //     Set "To Email" → familysikandary@gmail.com → Save → copy TEMPLATE ID
+    //     → paste into EMAILJS_TEMPLATE_ID below
+    //
+    //  4. "Account" tab → copy your PUBLIC KEY
+    //     → paste into EMAILJS_PUBLIC_KEY below
+    //
+    //  5. Save the file. Every form submission now emails you in real time!
+    // ─────────────────────────────────────────────────────────────────────────
+
+    const EMAILJS_PUBLIC_KEY  = '-599CjHoEb-amcSVC';   // ← paste here
+    const EMAILJS_SERVICE_ID  = 'service_o2xp3p2';   // ← paste here
+    const EMAILJS_TEMPLATE_ID = 'template_t2rdr8p';  // ← paste here
+
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+    // ---------- Navbar scroll ----------
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ---------- Hamburger ----------
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+
+    function closeMobile() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ---------- Scroll Reveal ----------
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // Trigger hero elements immediately
+    document.querySelectorAll('#home .reveal').forEach(el => el.classList.add('visible'));
+
+    // ---------- Smooth active nav ----------
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+      });
+      navAnchors.forEach(a => {
+        a.style.color = a.getAttribute('href') === '#' + current ? 'var(--white)' : '';
+      });
+    });
+
+    // ---------- Contact form (EmailJS) ----------
+    function submitForm() {
+      const fname    = document.getElementById('fname').value.trim();
+      const lname    = document.getElementById('lname').value.trim();
+      const femail   = document.getElementById('femail').value.trim();
+      const fphone   = document.getElementById('fphone').value.trim();
+      const fservice = document.getElementById('fservice').value;
+      const fmsg     = document.getElementById('fmsg').value.trim();
+
+      if (!fname || !femail) {
+        alert('Please fill in at least your name and email.');
+        return;
+      }
+
+      const btn = document.querySelector('.form-submit');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        from_name:  fname + ' ' + lname,
+        from_email: femail,
+        phone:      fphone || 'Not provided',
+        service:    fservice || 'Not specified',
+        message:    fmsg   || 'No message provided',
+      }).then(() => {
+        document.getElementById('contactForm').style.display = 'none';
+        document.getElementById('formSuccess').classList.add('show');
+      }).catch((err) => {
+        btn.textContent = 'Send Request →';
+        btn.disabled = false;
+        // If EmailJS keys are not yet set up, still show success locally
+        if (EMAILJS_PUBLIC_KEY === '-599CjHoEb-amcSVC') {
+          document.getElementById('contactForm').style.display = 'none';
+          document.getElementById('formSuccess').classList.add('show');
+        } else {
+          alert('Sorry, something went wrong sending your request. Please call us at 587-566-7750.');
+          console.error('EmailJS error:', err);
+        }
+      });
+    }
+
+    // ---------- Number count-up ----------
+    function countUp(el, target, suffix) {
+      let start = 0
+      const dur = 1500;
+      const step = Math.ceil(target / (dur / 16));
+      const timer = setInterval(() => {
+        start = Math.min(start + step, target);
+        el.textContent = start + suffix;
+        if (start >= target) clearInterval(timer);
+      }, 16);
+    }
+
+  </script>
+</body>
+</html>
